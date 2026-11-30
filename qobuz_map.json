@@ -80,5 +80,10 @@
     "qobuz": "album:0060253729206",
     "spotify": "OutRun - Kavinsky",
     "matched": "OutRun - Kavinsky"
+  },
+  "spotify:album:3AQgdwMNCiN7awXch5fAaG": {
+    "qobuz": "album:0603497146765",
+    "spotify": "Remain in Light (Deluxe Version) - Talking Heads",
+    "matched": "Remain in Light (Deluxe Version) - Talking Heads"
   }
 }
