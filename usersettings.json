@@ -1,8 +1,11 @@
 {
   "sonos_http_api": "http://127.0.0.1:5005",
   "sonos_room": "TV%20Speakers",
-  "group_with": ["Kitchen"],
+  "group_with": [],
   "reset_repeat": true,
   "reset_shuffle": true,
-  "reset_crossfade": true
+  "reset_crossfade": true,
+  "music_assistant": {
+    "url": "http://127.0.0.1:8095"
+  }
 }
