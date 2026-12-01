@@ -1,7 +1,9 @@
 'use strict';
 // Qobuz support for node-sonos-http-api (added for nfc-music).
 //
-//   /{room}/qobuz/{queue|now|next}/album:{id}
+//   /{room}/qobuz/{queue|play|now|next}/album:{id}
+//     queue = add to end, play = add to end and start playing it,
+//     now = insert after current track and play, next = insert after current track
 //   /{room}/qobuz/{queue|now|next}/track:{id}
 //   /{room}/qobuz/{queue|now|next}/playlist:{id}
 //   /{room}/qobuz/{queue|now|next}/tracks:{id},{id},...
@@ -85,6 +87,12 @@ function qobuz(player, values) {
 
   if (action === 'queue') {
     return addAll(coordinator, items, 0);
+  } else if (action === 'play') {
+    // add to the end of the queue and start playing from the first added track
+    return coordinator.setAVTransport(`x-rincon-queue:${coordinator.uuid}#0`)
+      .then(() => addAll(coordinator, items, 0))
+      .then((first) => (first ? coordinator.trackSeek(first) : null))
+      .then(() => coordinator.play());
   } else if (action === 'now') {
     return coordinator.setAVTransport(`x-rincon-queue:${coordinator.uuid}#0`)
       // after a clearqueue the cached trackNo can point past the end of the
